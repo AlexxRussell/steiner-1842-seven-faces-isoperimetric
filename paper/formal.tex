@@ -1,0 +1,136 @@
+\section{The formal argument}\label{sec:formal}
+
+This section gives a second route through the geometric parts of
+the proof. It explains the treatment of degeneracies and of surface
+area in the accompanying Lean development. The only general
+geometric inequality needed on this route is Brunn--Minkowski.
+The development includes a port of Ho's proof \cite{ho} of that
+inequality.
+
+\subsection{Surface area and the reduction}
+
+The formal statement allows any compact intersection of seven
+half-spaces with interior and pairwise distinct outer unit normals.
+In particular, a plane may be redundant. Write
+\[
+ P=\{x:p_i\cdot x\le b_i,\ 1\le i\le7\},\qquad
+ P_s=\{x:p_i\cdot x\le b_i-s,\ 1\le i\le7\}.
+\]
+For \(s>0\), \(P_s\) consists of centres of closed balls of radius
+\(s\) contained in \(P\). The sum of the seven planar areas
+satisfies
+\begin{equation}\label{areaLimit}
+ F(P)=\lim_{s\downarrow0}\frac{V(P)-V(P_s)}s .
+\end{equation}
+Indeed, for a point in the difference, choose the least slack
+\(b_i-p_i\cdot x\). Moving by this distance in direction \(p_i\)
+lands on the face, since every other slack decreases by at most the
+distance travelled. Hence the layer is covered by inward normal
+columns of height \(s\) over the faces. Conversely, trim each face
+to the points whose other slacks exceed \(2s\). The open columns
+of height \(s\) above the trimmed sets are disjoint and inside the
+layer, since the chosen slack is then strictly smallest. The trimmed
+sets increase to the faces except for intersections with other
+planes. These have planar measure zero since the normals are
+distinct and opposite bounding planes cannot coincide for a body
+with interior. Orthogonal coordinates give column volume equal
+to planar area times height, proving \eqref{areaLimit}.
+
+Write \(R(K)=V(K)^{1/3}\). Brunn--Minkowski and
+\(P_s+sQ\subseteq P\) imply
+\[
+ R(Q)\le \lim_{s\downarrow0}\frac{R(P)-R(P_s)}s
+        =\frac{F(P)}{3R(P)^2}.
+\]
+The limit identity follows by factoring the difference of cubes.
+For the converse bound at equality, fix \(r>0\) and note that
+\[
+ P_s+(s/r)(P+rQ)\subseteq (1+s/r)P.
+\]
+Applying Brunn--Minkowski again and letting \(s\downarrow0\)
+gives \(R(P+rQ)\le R(P)+rR(Q)\) when the preceding inequality
+is sharp. The reverse inequality always holds. Choose
+\(r=R(P)/R(Q)\). Thus \(A=P\) and \(B=rQ\) have equal positive
+volume and satisfy \(R(A+B)=2R(A)\).
+
+\paragraph{Why the translate is forced.}
+Fix a unit direction \(u\). The function
+\[
+ a(s)=R(A\cap\{x:u\cdot x\le s\})
+\]
+is continuous, since planes are null, and strictly increasing
+between its extreme values by convexity and nonempty interior.
+Use \(b,c\) for the functions of \(B,A+B\). Write \(f,g\) for
+the inverses of \(a,b\) on \(0<x<R(A)\). Lower portions of \(A\)
+and \(B\) add into the corresponding lower portion of their sum,
+so \(c(s+t)\ge a(s)+b(t)\) for nonempty portions.
+For \(s=f(x),t=g(x)\) the lower portions have equal volume \(x^3\)
+and the upper portions have equal volume \(V(A)-x^3\).
+Brunn--Minkowski applied on both sides accounts for the whole
+volume \(8V(A)\). Thus \(c(f(x)+g(x))=2x\). Using the lower
+portions at \(x-d,x+d\) gives
+\[
+ f(x)+g(x)\le f(x-d)+g(x+d)
+\]
+whenever all three arguments are interior. For \(0<a_0<b_0<R(A)\)
+choose \(d=(b_0-a_0)/n\) and sum this inequality at
+\(x=a_0+jd,\ 1\le j\le n\). For sufficiently large \(n\),
+\[
+ f(b_0)-f(a_0)\le g(b_0+d)-g(a_0+d).
+\]
+Let \(n\) tend to infinity and interchange \(A,B\). Hence \(f-g\)
+is constant, and the projected volume distributions are translates.
+Their means show the offset equals \(u\cdot v\), where \(v\) is
+the difference of the centroids of \(A,B\). The endpoints of the
+projected supports then give equal support values for \(A\) and
+\(B+v\). This is needed only for the seven specified directions.
+Since these half-spaces describe both bodies, \(A=B+v\).
+
+\subsection{Counting without a genericity hypothesis}
+
+For computation with finite sets of triples one may perturb the
+seven levels of \(Q\) slightly, keeping the normals fixed. Each face
+remains present because its point of tangency has strict slack for
+all other planes. Avoid quadruple intersections by choosing the
+levels off a finite union of proper subspaces. No new feasible
+triple can occur for sufficiently small perturbations, by compactness
+and passage to the limit. This gives a simple auxiliary polyhedron.
+Attach to each of its triples the point of intersection at the
+\emph{original} levels. Several triples may have the same point.
+
+A generic linear height on the auxiliary polyhedron has two global
+extrema and two extrema on each of the seven faces. A vertex
+extreme on the whole body is extreme on each of its three faces.
+Every other vertex has two edges of one height sign and one of
+the opposite sign, so is extreme on just one face.
+Thus the number of vertices is \(14-2\cdot2=10\).
+Each pair of labels occurs zero or twice among the ten triples.
+These are exactly the incidence properties used in Lemma~\ref{count}.
+
+At a normal, take arguments of the projected directions to adjacent
+normals. Their differences sum to zero over oriented corners because
+directions pair up. Each positive spherical angle is its argument
+difference plus zero or \(2\pi\). Consequently the angle sum is at
+least \(2\pi\), sufficient since all the angle coefficients are
+positive. For the area estimate one may use disjoint open tetrahedra
+instead of a decomposition theorem. For each oriented edge use the
+origin, the first tangency point and the two original dual vertices.
+Tetrahedra in different facets have disjoint interiors by radial
+projection, and those in one facet lie in disjoint sectors from the
+tangency point. Coincident dual vertices give zero volume.
+The total volume is at most \(V(Q)\), which gives
+\(3V(Q)\ge\sum_\triangle G\). These two one-sided estimates suffice
+for the same summation and equality argument.
+
+\subsection{Reproduction}
+
+The file \texttt{Verify.lean} states the inequality and both
+directions of equality using the intersection, the volume, the
+planar Lebesgue measures and the explicit normals of the prism.
+The existence statements at fixed area and at fixed volume are in
+\texttt{Seven/SevenFaces.lean}. In the \texttt{certificate} directory,
+\texttt{exact.py} regenerates the trees. The program
+\texttt{full\_export.py} separates the two trees into five rows each and divides
+them into 214 kernel computations. Lean verifies the signs, the
+angular majorants and the coverage of the boxes. The generator
+need not be trusted.

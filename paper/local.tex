@@ -1,0 +1,98 @@
+\section{Five scalar comparisons}\label{sec:rows}
+
+Order the coordinates as \(x\ge y\ge z\) and set \(H=xy+yz+zx-1\).
+The domain is given by this order, \(y+z>0\) and \(H>0\).
+In particular \(x,y>0\). To prove Lemma~\ref{local}, we compare
+\begin{equation}\label{basic}
+ G+k\quad\text{with}\quad
+ w_1\arctan x+w_2\arctan y+w_3\arctan z .
+\end{equation}
+Since \(b>a\), the greatest right side for the distinguished
+corner in \eqref{sharp} puts \(2b\) on the largest arctangent.
+Likewise the greatest right side in \eqref{marked} puts the marked
+corners first. Thus the five rows to check have
+\[
+\begin{array}{c|c|c}
+ & k &(w_1,w_2,w_3)\\ \hline
+ \text{pole}&2a\theta+b\pi-3t &(2b,a+b,a+b)\\
+ \text{marked }(0\le m\le3)&9.936-0.321m&
+ w_i=5.48-0.22m+0.22\,\mathbf{1}_{i\le m}
+\end{array}
+\]
+with \(i\) numbered from one. The left side must be strictly
+larger except in the pole row at \((q,t,t)\), where \(q=1/t\).
+As \(q>t\), equality after rearrangement forces the distinguished
+corner to be the one with coordinate \(q\).
+
+\subsection{The neighbourhood of equality}\label{sec:zero}
+
+In the pole row we treat analytically the box
+\begin{equation}\label{near}
+\begin{split}
+ 0.420798&\le(1+x)^{-1}\le0.420817,\\
+ 0.579183&\le(1+y)^{-1},(1+z)^{-1}\le0.579202.
+\end{split}
+\end{equation}
+Put \(X=x-q,\ Y=y-t,\ Z=z-t\). Each has absolute value at most
+\(10^{-4}\). In particular \(x,q\in I=[1.3762,1.3766]\) and
+\(y,z,t\in J=[0.7264,0.7267]\). With
+\[
+ H_0=1+t^2,\quad U=2tX+(q+t)(Y+Z),\quad V=XY+XZ+YZ
+\]
+we have \(0<H=H_0+U+V\le1.529\). For \(u\in I\cup J\),
+\((10u+21)H\le40(1+u^2)\) by the endpoints of the two intervals.
+Thus the maximum in \eqref{charge} is \(90\), and
+\(G=H(g(x)+g(y)+g(z))\), where \(g(u)=u/(1+u^2)\).
+
+Write \(J_c=1+c^2\). For \(c,u\) in the same interval,
+\[
+ g(u)=g(c)+\frac{1-c^2}{J_c^2}(u-c)
+       +\frac{(c^2-1)u-2c}{J_c^2J_u}(u-c)^2 .
+\]
+The last coefficient is at least \(-0.064\) on \(I\), and at
+least \(-0.505\) on \(J\), by bounding its numerator and positive
+denominator separately. Also
+\[
+ \arctan u\le\arctan c+\frac{u-c}{J_c}-m_0(u-c)^2,
+\]
+with \(m_0=0.163\) on \(I\) and \(0.310\) on \(J\). Indeed the
+difference of the right and left sides has derivative
+\((u-c)((u+c)/(J_cJ_u)-2m_0)\), whose second factor is nonnegative.
+
+Let \(L=3t/(1+t^2)\), \(d=g'(q)\), \(e=g'(t)\),
+\(R=dX+e(Y+Z)\), and \(N=X^2+Y^2+Z^2\). The constant terms in
+\eqref{basic} agree since \(g(q)=g(t)\),
+\(\arctan q=\pi/2-\theta\) and \(\arctan t=\theta\).
+The linear terms cancel by
+\[
+ 2tL+H_0d=2b/J_q,\qquad (q+t)L+H_0e=(a+b)/J_t,
+\]
+which follow on substituting \(t^2=5-2\sqrt5\).
+The two bounds
+\[
+ 0.163(2b)-1.529(0.064)>0.79,\qquad
+ 0.310(a+b)-1.529(0.505)>0.79
+\]
+give a lower bound \(0.79N+UR+(L+R)V\) for the difference
+between the two sides.
+
+Expand this bound as \(AX^2+B(Y^2+Z^2)+DYZ+EX(Y+Z)\), with
+\begin{align*}
+ A&=0.79+2td,& B&=0.79+(q+t)e,\\
+ D&=L+R+2(q+t)e,& E&=L+R+2te+(q+t)d.
+\end{align*}
+Using \(-0.1068\le d\le-0.1067,\ 0.2022\le e\le0.2023\)
+and \(1.426\le L+R\le1.427\) gives
+\[
+ A\ge0.63,\qquad B\ge1.21,\qquad
+ 2.27\le D\le2.29,\qquad 1.49\le E\le1.51.
+\]
+With \(S=Y+Z\), completing the square gives
+\[
+ \tfrac12(X+ES)^2+(A-\tfrac12)X^2+
+ \left(\tfrac{2B+D}{4}-\tfrac{E^2}{2}\right)S^2+
+ \tfrac{2B-D}{4}(Y-Z)^2 .
+\]
+The last three coefficients are positive. Hence the difference
+vanishes only at the origin, where the original comparison is an
+equality.

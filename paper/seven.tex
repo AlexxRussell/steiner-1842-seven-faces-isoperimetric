@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\definecolor{ink}{RGB}{14,61,87}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={The isoperimetric problem for seven faces},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape The isoperimetric problem for seven faces}
+\fancyhead[R]{\small A. J. D. Russell}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The isoperimetric problem for seven faces\par}
+\vspace{13pt}
+{\large Alexander J. D. Russell\par}
+\vspace{3pt}
+\href{https://orcid.org/0009-0005-1759-4460}{\small ORCID 0009-0005-1759-4460}
+\end{center}
+\begin{abstract}
+Among convex polyhedra with seven facets and prescribed total surface
+area, the unique volume maximizer up to congruence is the right regular
+pentagonal prism whose height equals the diameter of the incircle of
+its base. This proves the pentagonal case of Steiner's prism conjecture
+and extends it to every incidence type. The proof pairs signed lengths
+on adjacent triangles of the polar polytope. A change of multiplier
+reduces the proof to five inequalities in three variables. A local
+quadratic estimate and a finite certificate of polynomial signs prove
+them on an unbounded domain. The convex theorem and its equality
+case are formalized in Lean 4.33.1. The Wulff inequality then gives
+the same bound for sets of finite perimeter with at most seven
+outer normal directions. We also give the resulting classification
+of prism types. The regular optimum persists exactly for bases
+with three, four or five sides.
+\end{abstract}
+
+\input{geometry}
+\input{sum}
+\input{local}
+\input{verification}
+\input{formal}
+\input{extension}
+
+\paragraph{Historical note.}
+Accounts of the seven-face case differ. Brass, Moser and Pach
+\cite{bmp} and Musin \cite[\S5.1]{musin} count it among the
+solved cases. Schoen \cite[p.~160]{schoen} and Ghang, Martin and
+Waruhiu \cite[pp.~4, 10]{ghang} retain the qualification in
+Goldberg's account. The general bound in \cite[(5.1)]{musin}
+gives only \(270\tan(7\pi/30)(4\sin^2(7\pi/30)-1)\simeq192.285\)
+at seven faces, below \(270t\simeq196.166\).
+Theorem~\ref{main} gives an independent proof of the sharp
+bound and the equality statement.
+
+\input{prisms}
+\input{small}
+
+\section*{Acknowledgements and Use of Automated Tools}
+I used large language models and automated reasoning tools to assist
+with proof search, formalization, literature checks, drafting and
+review. The unmodified Lean 4.33.1 kernel checked the formal proof
+of Theorem~\ref{main}, including its equality case.
+I take full responsibility for the argument and the accuracy of the
+manuscript.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{questions}
+F. Alderliefste (coord.), \emph{Forgotten open questions},
+\href{https://hexagonmath.org/pdf/2612.07480v1#page=42}{Hexagon
+2612.07480v1} (2026), Question 20(1), pp.~41--42.
+
+\bibitem{bmp}
+P. Brass, W. Moser and J. Pach, \emph{Research Problems in Discrete
+Geometry}, Springer, 2005. \doi{10.1007/0-387-29929-7}.
+
+\bibitem{fejes}
+L. Fejes T\'oth, The isepiphan problem for \(n\)-hedra,
+\emph{Amer. J. Math.} \textbf{70} (1948), 174--180.
+\doi{10.2307/2371944}.
+
+\bibitem{wulff}
+A. Figalli, F. Maggi and A. Pratelli,
+\href{https://people.math.ethz.ch/~afigalli/papers-pdf/A-mass-transportation-approach-to-quantitative-isoperimetric-inequalities.pdf}{A mass transportation approach to quantitative isoperimetric
+inequalities}, \emph{Invent. Math.} \textbf{182} (2010), 167--211.
+\doi{10.1007/s00222-010-0261-z}.
+
+\bibitem{florian}
+A. Florian, Eine Ungleichung \"uber konvexe Polyeder,
+\emph{Monatsh. Math.} \textbf{60} (1956), 130--156.
+\doi{10.1007/BF01300458}.
+
+\bibitem{ghang}
+W. Ghang, Z. Martin and S. Waruhiu,
+\href{https://arxiv.org/pdf/1305.1590#page=4}{Surface-area-minimizing
+\(n\)-hedral tiles}, arXiv:1305.1590 (2013).
+
+\bibitem{goldberg}
+M. Goldberg, The isoperimetric problem for polyhedra,
+\href{https://www.jstage.jst.go.jp/article/tmj1911/40/0/40_0_226/_pdf#page=1}{\emph{T\^ohoku Math. J.}}
+\textbf{40} (1935), 226--236.
+
+\bibitem{ho}
+J. Ho, \emph{Formalization of the isoperimetric inequality},
+\href{https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f}{Lean sources},
+revision \texttt{29768f8}.
+
+\bibitem{lindelof}
+L. Lindel\"of,
+\href{https://archive.org/download/actasocietatissc24suom/actasocietatissc24suom.pdf#page=647}{Recherches sur les poly\`edres maxima},
+\emph{Acta Soc. Sci. Fenn.} \textbf{24} (1899), no.~8.
+
+\bibitem{musin}
+O. R. Musin,
+\href{https://arxiv.org/pdf/1604.02776v6#page=7}{Five essays on the
+geometry of L\'aszl\'o Fejes T\'oth}, arXiv:1604.02776v6 (2017).
+
+\bibitem{solid}
+A. van Oosterom and J. Strackee, The solid angle of a plane triangle,
+\emph{IEEE Trans. Biomed. Eng.} \textbf{30} (1983), 125--126.
+\doi{10.1109/TBME.1983.325207}.
+
+\bibitem{schneider}
+R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+2nd expanded ed., Cambridge University Press, 2014.
+\doi{10.1017/CBO9781139003858}.
+
+\bibitem{schoen}
+A. H. Schoen,
+\href{https://schoengeometry.com/a-poly-media/roundestpolyhedra.pdf#page=2}{A defect-correction algorithm for minimizing the volume of a
+simple polyhedron which circumscribes a sphere},
+\emph{Proc. 2nd Annual Symposium on Computational Geometry} (1986),
+159--168. \doi{10.1145/10515.10533}.
+
+\bibitem{steiner}
+J. Steiner, Sur le maximum et le minimum des figures dans le plan,
+sur la sph\`ere et dans l'espace en g\'en\'eral. Second m\'emoire,
+\emph{J. Reine Angew. Math.} \textbf{24} (1842), 189--250.
+\doi{10.1515/crll.1842.24.189}.
+\href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0024/LOG_0023.pdf#page=48}{Original, p.~235}.
+See also
+\href{https://www.e-rara.ch/download/pdf/21729043.pdf#page=53}{\emph{Gesammelte Werke}, vol.~II},
+Berlin, 1882, no.~64, I, pp.~294--295.
+
+\bibitem{steinitz}
+E. Steinitz, \"Uber isoperimetrische Probleme bei konvexen Polyedern,
+\emph{J. Reine Angew. Math.} \textbf{158} (1927), 129--153.
+\doi{10.1515/crll.1927.158.129}.
+\end{thebibliography}
+\end{document}

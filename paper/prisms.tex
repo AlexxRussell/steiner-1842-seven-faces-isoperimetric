@@ -1,0 +1,96 @@
+\section{Classification of the prism types}\label{sec:prisms}
+
+Write \(\mathcal P_n\) for the convex polyhedra combinatorially
+isomorphic to an \(n\)-gonal prism and put \(\kappa=F^3/V^2\).
+For a regular right prism with base apothem one and height \(h\),
+\(\kappa=8n\tan(\pi/n)(1+h)^3/h^2\), minimized at \(h=2\).
+
+\begin{corollary}\label{classification}
+For \(n\ge3\), the regular right prism of height twice the base
+apothem minimizes \(\kappa\) in \(\mathcal P_n\) if and only if
+\(n=3,4,5\). For every \(n\ge6\) there is a better competitor
+even with parallel bases and an insphere. For \(n\ge7\) such
+competitors can be taken arbitrarily close to the regular prism.
+\end{corollary}
+
+The case \(n=5\) follows from Theorem~\ref{main}. The positive
+results for \(n=3,4\) are classical. See \cite[\S5]{ghang}
+for the history of five faces and \cite{goldberg,fejes,florian}
+for the six-face bound. We include arguments for both in the
+appendix. Steinitz \cite[\S\S4--10]{steinitz} disproved optimality
+for \(n\ge8\). The
+\href{https://github.com/KokunoYumeto/forgotten-open-questions/tree/567cdc41d105e38dda0eb9f6fa9c0b3f4c2dedcf/code/4174_steinitz_prisms}{examples accompanying Question~20} of
+\cite{questions} disprove it for \(n=6,7\). We give a small
+integer example for six and a single perturbation for all larger
+sizes. These comparisons decide optimality of the regular prism.
+They leave open the separate question of attainment of the
+infimum when it is smaller.
+
+\begin{proof}[Proof for \(n\ge6\)]
+All the examples below circumscribe the unit ball, so \(F=3V\)
+and \(\kappa=27V\). Use coordinates \((x,y,z)\), with bases
+in \(z=\pm1\).
+
+\paragraph{Six sides.}
+Intersect \(|z|\le1\) with the six half-spaces
+\[
+ 6x+|3y+2z|\le7,\quad 2x+|26y-7z|\le27,\quad
+ -9x+|6y+2z|\le11.
+\]
+Each normal has length equal to the right-hand side. At fixed
+\(z\) the upper chain in the \(xy\)-plane goes from right to
+left through
+\[
+ \left(\tfrac76,-\tfrac{2z}3\right),\quad
+ \left(\tfrac{101-73z}{150},\tfrac{74+23z}{75}\right),\quad
+ \left(\tfrac{-62+47z}{123},\tfrac{265+59z}{246}\right),\quad
+ \left(-\tfrac{11}9,-\tfrac z3\right).
+\]
+The lower chain is obtained by replacing \(z\) by \(-z\) and
+reflecting in the \(x\)-axis. The displayed abscissae are
+strictly decreasing at \(z=\pm1\), hence throughout the slab.
+The three upper lines form a concave graph and the lower lines
+a convex graph with the same endpoints. Thus every slice has
+six sides in the same cyclic order, and the six lateral faces
+are quadrilaterals. The polygon area formula now gives
+\[
+ A(z)=\frac{408529-75909z^2}{110700},\qquad
+ V=\int_{-1}^1 A(z)\,dz=\frac{63871}{9225}.
+\]
+Consequently \(\kappa=191613/1025<108\sqrt3\), the regular value.
+
+\paragraph{Seven or more sides.}
+Let \(\alpha=2\pi/n\), \(c=\cos\alpha\) and
+\(u_i=(\cos(i\alpha),\sin(i\alpha))\), with indices modulo \(n\).
+Put
+\[
+ (s_0,\ldots,s_{n-1})=\varepsilon(1,-2,1,0,\ldots,0),
+ \qquad w_i=\sqrt{1+s_i^2}.
+\]
+Use the lateral planes
+\[
+ u_i\cdot(x,y)\le h_i(z)=w_i-zs_i.
+\]
+They are tangent to the unit sphere. For sufficiently small
+\(\varepsilon>0\) the polygon in each horizontal slice has
+all \(n\) sides in the indicated order. Indeed the intersections
+of consecutive lines depend continuously on \((\varepsilon,z)\).
+At \(\varepsilon=0\) each of them satisfies every remaining
+constraint strictly, uniformly for \(-1\le z\le1\).
+
+Side \(i\) has length
+\((h_{i-1}+h_{i+1}-2ch_i)/\sin\alpha\). Multiplying each length
+by \(h_i/2\) and summing gives the area
+\(\sum_i(h_i h_{i+1}-c h_i^2)/\sin\alpha\).
+Integration over the slab gives
+\begin{align*}
+ \frac{\sin\alpha}{2}(V_\varepsilon-V_0)
+ &= \sum_i \left(w_i w_{i+1}-1+
+           \tfrac13s_i s_{i+1}-\tfrac43c s_i^2\right)\\
+ &\le \tfrac13\sum_i\big((3-4c)s_i^2+s_i s_{i+1}\big)
+ =\tfrac13(14-24c)\varepsilon^2 .
+\end{align*}
+Here \(2w_i w_{i+1}\le w_i^2+w_{i+1}^2\).
+Since \(c\ge\cos(2\pi/7)\ge1-2\pi^2/49>7/12\),
+the volume decreases strictly.
+\end{proof}
