@@ -1,27 +1,38 @@
-# The Isoperimetric Problem for Seven Faces
+# The isoperimetric problem for seven faces
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25677817](https://doi.org/10.5281/zenodo.25677817)
+Alexander J. D. Russell · [ORCID](https://orcid.org/0009-0005-1759-4460) · [Paper and archive](https://doi.org/10.5281/zenodo.25677817) · [Lean 4.33.1 release](https://github.com/AlexxRussell/steiner-1842-seven-faces-isoperimetric/tree/v1.0.0)
 
-[Read the paper (PDF)](paper/seven.pdf) · [LaTeX source](paper/seven.tex) · [Lean 4.33.1 formalization](lean/) · [Citation metadata](ZENODO_METADATA.json)
+Among convex polyhedra with seven facets and fixed positive surface area, the volume maximizer is unique up to congruence. It is a **right regular pentagonal prism** whose height equals the diameter of its base incircle. If $F$ is total facet area and $V$ is volume, the sharp inequality is
 
-## Main Theorem
+$$
+F^3 \ge 270\tan(\pi/5)\,V^2.
+$$
 
-Among all convex polyhedra with seven facets and prescribed total surface area, the unique volume maximizer up to congruence is the right regular pentagonal prism whose height equals the diameter of the incircle of its base.
+## Sharpness and equality
 
-This resolves the pentagonal case of Jakob Steiner's 1842 prism conjecture (Conjecture 64 I; Question 20 of *Forgotten Open Questions*) and extends the sharp isoperimetric bound and equality characterization to every seven-facet incidence type, as well as to sets of finite perimeter with at most seven outer normal directions via the Wulff inequality. We also classify the prism optima across all base polygon sizes, showing that the regular optimum persists precisely for triangular, square, and pentagonal bases.
+[Challenge.lean](Challenge.lean) describes a body in Euclidean three-space by seven distinct outer unit normals and seven levels. The intersection of their closed half-spaces must be compact and have nonempty interior. Each face is translated into the orthogonal complement of its normal to measure its planar Lebesgue area. [Solution.lean](Solution.lean) establishes two statements.
 
-## Proof Idea
+* `steiner_full` proves the bound and both directions of the equality criterion. The equality formula gives a centre, two perpendicular unit vectors and a scale $r>0$. The bases are at distance $r$ on either side of the centre and the five lateral planes have equally spaced normals and distance $r$ from the centre. The inequality allows redundant planes and assumes no incidence type.
+* `steiner_attainment` produces equality at every prescribed area $F>0$, with all seven planar measures positive. In particular, allowing redundancy in the bound does not enlarge the optimal value.
 
-Pairing signed lengths on adjacent triangles of the polar polytope and changing multipliers reduces the seven-facet isoperimetric problem to five explicit inequalities in three variables. A local quadratic estimate near the regular pentagonal prism together with a finite certificate of polynomial signs proves the sharp bound and uniqueness on the full unbounded domain.
+The first statement agrees with the [archived statement](https://github.com/AlexxRussell/steiner-1842-seven-faces-isoperimetric/blob/816c2890a82917cc6f6bda6b3e8e47ef1dd7c4a8/lean/statement.txt). Together the two results cover Theorem 1 and its fixed-area consequence in the [paper](https://github.com/AlexxRussell/steiner-1842-seven-faces-isoperimetric/blob/816c2890a82917cc6f6bda6b3e8e47ef1dd7c4a8/paper/seven.pdf). This treats the pentagonal case of [Steiner's 1842 question](https://doi.org/10.1515/crll.1842.24.189) and the seven-face question in [*Forgotten open questions*, 20(1)](https://hexagonmath.org/pdf/2612.07480v1#page=42). The separate arguments about sets of finite perimeter and prisms with other base sizes are outside the two statements.
 
-## Formal Verification (Stock Lean 4.33.1)
+## Proof map
 
-The convex theorem and its equality case are formally verified in unmodified stock Lean `4.33.1` across the modules in `lean/` (using only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`). See [lean/README.md](lean/README.md) and [lean/LICENSE-Isoperimetric](lean/LICENSE-Isoperimetric) for upstream license attribution and reproduction instructions.
+[Surface](PrismProofs/Seven/Surface.lean) identifies the sum of planar areas with inner Minkowski content. [Reduction](PrismProofs/Seven/Reduction.lean) compares the body with its circumscribed companion. [TenTriangles](PrismProofs/Seven/TenTriangles.lean) and [Volume](PrismProofs/Seven/Volume.lean) organize the geometric inequalities on the polar. The [subdivision proof](PrismProofs/Seven/Cert/Tree.lean), [arithmetic certificates](PrismProofs/Seven/Cert/Coverage.lean) and [local analysis](PrismProofs/Seven/Near/Finish.lean) establish the needed estimates in Lean. [SevenFaces](PrismProofs/Seven/SevenFaces.lean) assembles the bound, rigidity and attainment. The theorem takes no certificate or numerical premise.
 
-## Acknowledgements and Use of Automated Tools
+The [third-party notice](THIRD_PARTY.md) identifies Jonathan Ho's Brunn–Minkowski development and the three adapted files under the [Apache License 2.0](licenses/Apache-2.0.txt).
 
-The author directed the investigation, formalization, and verification and takes full responsibility for the mathematical content. Large language models and automated reasoning tools were used to assist with proof search, formalization, literature checks, and drafting. The unmodified Lean 4.33.1 kernel independently checked the formal proof of the main theorem, including its equality case.
+## Verification
 
-## License
+With Elan, Git and bubblewrap on Linux, use the committed Lean 4.37.1 toolchain and Lake manifest from the project root.
 
-Dual license: CC-BY-4.0 for the manuscript and explanatory prose; MIT (see [LICENSE-CODE.txt](LICENSE-CODE.txt)) for the author's Lean formalization and scripts (with upstream attribution in `lean/LICENSE-Isoperimetric`).
+```sh
+lake exe cache get
+lake build
+lake comparator --config comparator.json
+```
+
+Only the isolated Challenge contains placeholders, one per question. The Solution imports its proof library independently and prints each theorem's axioms. [Comparator](comparator.json) permits only `propext`, `Classical.choice` and `Quot.sound`. The [GitHub workflow](.github/workflows/palomar.yml) runs the full Palomar mechanical preflight on pushes to `palomar`.
+
+[formalization.yaml](formalization.yaml) records the scope, sources, automated assistance and review. My Lean code is distributed under the [MIT License](LICENSE). The archived paper retains its original licence.

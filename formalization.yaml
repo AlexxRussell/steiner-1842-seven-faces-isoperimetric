@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The isoperimetric problem for seven faces"
+  description: >-
+    For a compact intersection of seven half-spaces in Euclidean three-space
+    with nonempty interior and distinct unit normals, let F be the sum of
+    planar face areas and V the volume. Then F³ ≥ 270 tan(π/5) V². Equality
+    holds exactly for a right regular pentagonal prism whose height is twice
+    its base apothem. Every positive value of F is attained in equality by
+    a body with seven genuine facets. The bound allows redundant planes
+    and imposes no combinatorial type.
+  authors: ["Alexander J. D. Russell"]
+  responsible_maintainers: ["Alexander J. D. Russell"]
+  license: MIT
+
+classification:
+  arxiv: [math.MG]
+  msc2020: [52B60, 52B10, 52A40]
+
+sources:
+  - title: "The Isoperimetric Problem for Seven Faces"
+    authors: ["Alexander J. D. Russell"]
+    id: "https://doi.org/10.5281/zenodo.25677817"
+    location: "Version 1.0.0, Theorem 1 and the scaling argument immediately following it"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The planar inequality and rigidity statement are supplemented by attainment for every prescribed positive area."
+  - title: "Sur le maximum et le minimum des figures dans le plan, sur la sphère et dans l'espace en général. Second mémoire"
+    authors: ["Jakob Steiner"]
+    id: "https://doi.org/10.1515/crll.1842.24.189"
+    location: "Journal für die reine und angewandte Mathematik 24 (1842), no. 64, I, page 235"
+    type: paper
+    relationship: background
+    note: "The pentagonal prism case motivates the bound for all seven-facet incidence types."
+  - title: "Forgotten open questions"
+    contributors:
+      - name: "Floris Alderliefste"
+        role: coordinator
+    id: "https://hexagonmath.org/pdf/2612.07480v1#page=42"
+    location: "Hexagon 2612.07480v1, Question 20(1), pages 41 to 42"
+    type: other
+    relationship: background
+    note: "Modern formulation of the prism and seven-face questions."
+
+related_formalizations:
+  - id: "https://github.com/AlexxRussell/steiner-1842-seven-faces-isoperimetric/tree/816c2890a82917cc6f6bda6b3e8e47ef1dd7c4a8/lean"
+    relationship: builds-on
+    note: "The Lean 4.33.1 proof and certificates are ported to 4.37.1. The first statement is the published independent binding. The second extracts equality at each area from Seven.steiner_seven_facets."
+  - id: "https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f"
+    relationship: adapts
+    note: "Three Apache-2.0 modules by Jonathan Ho supply the Brunn–Minkowski inequality. THIRD_PARTY.md describes the adaptations. Rigidity is proved in the Seven modules."
+
+status:
+  scope: >-
+    Sharp inequality, geometric characterization of equality and attainment
+    at every positive area. The certificates are Lean data checked by the
+    proof. No combinatorial enumeration or numerical estimate is assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: steiner_full
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: steiner_attainment
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "Proof search, formalization, literature checks, drafting and review of the original result."
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      tool_setup: "Lean 4.37.1 module migration, Mathlib compatibility, statement comparison and build checks."
+  notes: >-
+    Alexander J. D. Russell directed the work and takes responsibility for
+    the mathematics and formalization. The original paper describes the
+    assistance of language models and automated reasoning tools. Its
+    acknowledgements give the available detail on the original systems.
+
+fidelity:
+  divergences: >-
+    The formal bound uses a compact intersection with interior and seven
+    distinct unit normals. This description also admits redundant planes.
+    The existence statement requires positive planar measure on every face.
+    The extension to sets of finite perimeter, the Wulff inequality and the
+    classification for other base sizes are outside these two results.
+
+review:
+  status: self-assessed
+  notes: >-
+    The source inventory and public statements were compared with the
+    4.33.1 release. The 4.37.1 Solution is checked independently of the
+    Challenge placeholders. No external human peer review of this port
+    is claimed.
+
+alignment:
+  statements:
+    - source: "Theorem 1"
+      lean: steiner_full
+      module: Solution
+      status: proved
+      note: "The sharp constant and both directions of the prism equality criterion use volume and the sum of planar Lebesgue areas."
+    - source: "Scaling argument after Theorem 1"
+      lean: steiner_attainment
+      module: Solution
+      status: proved
+      note: "For each F > 0 a body with seven positive-area facets has total area F and realizes equality."
